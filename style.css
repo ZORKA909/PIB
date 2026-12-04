@@ -1865,3 +1865,11 @@ body {
     font-size: 0.68rem !important;
   }
 }
+#oferta .grill-price-badge,
+#oferta .grill-photo-item span,
+#oferta .bar-gallery-card span,
+#oferta [class*="badge"],
+#oferta [class*="caption"],
+#oferta [class*="overlay"] span {
+  display: none !important;
+}
