@@ -1726,48 +1726,65 @@ body {
   background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 767px) {
+  .grill-unified-card,
+  .grill-photo-strip,
+  .offer-card,
+  .packages-grid,
+  .addons-grid,
   .bar-gallery-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
   }
-}
 
-@media (max-width: 560px) {
-  .bar-gallery-strip {
-    grid-template-columns: 1fr;
+  .grill-unified-media,
+  .offer-image {
+    min-height: 175px !important;
+    height: 175px !important;
+    max-height: 175px !important;
   }
-}
 
-.navbar .nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 1.75rem !important;
-}
+  .grill-unified-media img,
+  .offer-image img,
+  .grill-photo-item img,
+  .bar-gallery-card img {
+    position: static !important;
+    width: 100% !important;
+    height: 175px !important;
+    max-height: 175px !important;
+    object-fit: cover !important;
+  }
 
-.navbar .nav-socials {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.65rem !important;
-  margin-left: -0.5rem !important;
-}
+  .grill-photo-item,
+  .bar-gallery-card {
+    height: 155px !important;
+  }
 
-.navbar .nav-social-link {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: var(--text-ivory, #f5f0e6) !important;
-  text-decoration: none !important;
-  padding: 0.25rem !important;
-  transition: color 0.25s ease, transform 0.25s ease !important;
-}
+  .grill-unified-content,
+  .offer-details,
+  .package-card {
+    padding: 1.25rem !important;
+  }
 
-.navbar .nav-social-link svg {
-  width: 16px !important;
-  height: 16px !important;
-  display: block !important;
-}
+  .grill-unified-actions {
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    width: 100% !important;
+  }
 
-.navbar .nav-social-link:hover {
-  color: var(--accent-gold, #c5a880) !important;
-  transform: translateY(-1px) !important;
+  .grill-unified-actions a,
+  .grill-unified-actions button,
+  .package-btn,
+  .offer-details a,
+  .offer-details button {
+    width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    padding: 0.85rem 1rem !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.12em !important;
+    text-align: center !important;
+  }
 }
