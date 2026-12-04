@@ -1726,65 +1726,142 @@ body {
   background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
 }
 
-@media (max-width: 767px) {
-  .grill-unified-card,
-  .grill-photo-strip,
-  .offer-card,
-  .packages-grid,
-  .addons-grid,
-  .bar-gallery-strip {
-    grid-template-columns: 1fr !important;
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar .nav-links,
+  .navbar .nav-socials {
+    display: none !important;
+  }
+
+  .navbar .menu-toggle {
+    display: flex !important;
+  }
+
+  .navbar .nav-container {
+    padding: 0 12px !important;
+    max-width: 100% !important;
+  }
+
+  /* Wszystkie oferty poza barem (.grill-unified-card, .grill-photo-strip) */
+  #grill-extras,
+  #namioty-extras,
+  #fotobudka-extras,
+  #pirotechnika-extras,
+  #scianki-extras,
+  #dekoracje-extras,
+  #oswietlenie-extras {
+    margin-top: 1.5rem !important;
+    padding-top: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #grill-extras .grill-unified-card,
+  #namioty-extras .grill-unified-card,
+  #fotobudka-extras .grill-unified-card,
+  #pirotechnika-extras .grill-unified-card,
+  #scianki-extras .grill-unified-card,
+  #dekoracje-extras .grill-unified-card,
+  #oswietlenie-extras .grill-unified-card,
+  #grill-extras .grill-photo-strip,
+  #namioty-extras .grill-photo-strip,
+  #fotobudka-extras .grill-photo-strip,
+  #pirotechnika-extras .grill-photo-strip,
+  #scianki-extras .grill-photo-strip,
+  #dekoracje-extras .grill-photo-strip,
+  #oswietlenie-extras .grill-photo-strip {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 1rem !important;
-  }
-
-  .grill-unified-media,
-  .offer-image {
-    min-height: 175px !important;
-    height: 175px !important;
-    max-height: 175px !important;
-  }
-
-  .grill-unified-media img,
-  .offer-image img,
-  .grill-photo-item img,
-  .bar-gallery-card img {
-    position: static !important;
     width: 100% !important;
-    height: 175px !important;
-    max-height: 175px !important;
+    max-width: 100% !important;
+  }
+
+  #grill-extras .grill-unified-media,
+  #namioty-extras .grill-unified-media,
+  #fotobudka-extras .grill-unified-media,
+  #pirotechnika-extras .grill-unified-media,
+  #scianki-extras .grill-unified-media,
+  #dekoracje-extras .grill-unified-media,
+  #oswietlenie-extras .grill-unified-media {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 170px !important;
+    min-height: 170px !important;
+    max-height: 170px !important;
+  }
+
+  #grill-extras .grill-unified-media img,
+  #namioty-extras .grill-unified-media img,
+  #fotobudka-extras .grill-unified-media img,
+  #pirotechnika-extras .grill-unified-media img,
+  #scianki-extras .grill-unified-media img,
+  #dekoracje-extras .grill-unified-media img,
+  #oswietlenie-extras .grill-unified-media img {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 170px !important;
+    max-height: 170px !important;
     object-fit: cover !important;
   }
 
-  .grill-photo-item,
-  .bar-gallery-card {
-    height: 155px !important;
-  }
-
-  .grill-unified-content,
-  .offer-details,
-  .package-card {
+  #grill-extras .grill-unified-content,
+  #namioty-extras .grill-unified-content,
+  #fotobudka-extras .grill-unified-content,
+  #pirotechnika-extras .grill-unified-content,
+  #scianki-extras .grill-unified-content,
+  #dekoracje-extras .grill-unified-content,
+  #oswietlenie-extras .grill-unified-content {
     padding: 1.25rem !important;
+    min-width: 0 !important;
+    width: 100% !important;
   }
 
-  .grill-unified-actions {
+  #grill-extras .extras-title,
+  #namioty-extras .extras-title,
+  #fotobudka-extras .extras-title,
+  #pirotechnika-extras .extras-title,
+  #scianki-extras .extras-title,
+  #dekoracje-extras .extras-title,
+  #oswietlenie-extras .extras-title {
+    font-size: 1.55rem !important;
+    line-height: 1.2 !important;
+  }
+
+  #grill-extras .grill-photo-item,
+  #namioty-extras .grill-photo-item,
+  #fotobudka-extras .grill-photo-item,
+  #pirotechnika-extras .grill-photo-item,
+  #scianki-extras .grill-photo-item,
+  #dekoracje-extras .grill-photo-item,
+  #oswietlenie-extras .grill-photo-item {
+    height: 145px !important;
+    min-width: 0 !important;
+  }
+
+  #grill-extras .grill-unified-actions,
+  #namioty-extras .grill-unified-actions,
+  #fotobudka-extras .grill-unified-actions,
+  #pirotechnika-extras .grill-unified-actions,
+  #scianki-extras .grill-unified-actions,
+  #dekoracje-extras .grill-unified-actions,
+  #oswietlenie-extras .grill-unified-actions {
     flex-direction: column !important;
     gap: 0.65rem !important;
     width: 100% !important;
   }
 
-  .grill-unified-actions a,
-  .grill-unified-actions button,
-  .package-btn,
-  .offer-details a,
-  .offer-details button {
+  #grill-extras .grill-unified-actions button,
+  #namioty-extras .grill-unified-actions button,
+  #fotobudka-extras .grill-unified-actions button,
+  #pirotechnika-extras .grill-unified-actions button,
+  #scianki-extras .grill-unified-actions button,
+  #dekoracje-extras .grill-unified-actions button,
+  #oswietlenie-extras .grill-unified-actions button {
     width: 100% !important;
     white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: normal !important;
-    hyphens: none !important;
     padding: 0.85rem 1rem !important;
     font-size: 0.68rem !important;
-    letter-spacing: 0.12em !important;
-    text-align: center !important;
   }
 }
