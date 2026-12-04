@@ -16,6 +16,7 @@
 <body>
 
   <!-- NAWIGACJA -->
+  <!-- NAWIGACJA -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#start" class="logo">
@@ -28,7 +29,21 @@
       
       <div class="nav-links">
         <a href="#start" class="active">Start</a>
-        <a href="#oferta">Oferta</a>
+        
+        <div class="nav-dropdown">
+          <a href="#oferta" class="dropdown-trigger">Oferta <span class="arrow-down">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'bar')">01. Mobilny Bar</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'grill')">02. Catering Grillowy</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'namioty')">03. Wynajem Namiotów</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'fotobudka')">04. Fotobudka 360°</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'pirotechnika')">05. Pirotechnika</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'scianki')">06. Ścianki Zdjęciowe</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'dekoracje')">07. Dekoracje Sal i Imprez Plenerowych</a>
+            <a href="#oferta" onclick="selectOfferFromMenu(event, 'oswietlenie')">08. Oświetlenie</a>
+          </div>
+        </div>
+
         <a href="#kontakt">Kontakt</a>
       </div>
 
@@ -40,14 +55,46 @@
           <span></span>
         </button>
       </div>
+
+
+<div class="nav-socials" aria-label="Media społecznościowe">
+  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+  </a>
+  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="nav-social-link" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+    </svg>
+  </a>
+</div>
+
+
     </div>
 
     <!-- ROZWIJANE MENU MOBILNE -->
     <div id="mobile-menu" class="mobile-menu">
       <a href="#start" onclick="toggleMobileMenu()">Start</a>
-      <a href="#oferta" onclick="toggleMobileMenu()">Oferta</a>
+      
+      <div class="mobile-offer-group">
+        <button type="button" class="mobile-offer-toggle" onclick="toggleMobileSubmenu()">
+          Oferta <span id="mobile-offer-arrow">▾</span>
+        </button>
+        <div id="mobile-submenu" class="mobile-submenu">
+          <a href="#oferta" onclick="selectOfferFromMenu(event, 'bar', true)">01. Mobilny Bar</a>
+          <a href="#oferta" onclick="selectOfferFromMenu(event, 'grill', true)">02. Mobilny Grill &amp; Catering</a>
+          <a href="#oferta" onclick="selectOfferFromMenu(event, 'dekoracje', true)">03. Dekoracje &amp; Scenografia</a>
+          <a href="#oferta" onclick="selectOfferFromMenu(event, 'scianki', true)">04. Ścianki Zdjęciowe</a>
+          <a href="#oferta" onclick="selectOfferFromMenu(event, 'wypozyczalnia', true)">05. Wypożyczalnia Sprzętu</a>
+        </div>
+      </div>
+
       <a href="#kontakt" onclick="toggleMobileMenu()">Kontakt</a>
     </div>
+
   </nav>
 
   <!-- SEKCJA 1: STRONA TYTUŁOWA -->
@@ -67,7 +114,7 @@
         Autorski mobilny bar, live cooking na żywym ogniu, scenografia świetlna, ścianki zdjęciowe oraz kompleksowe zaplecze eventowe w bezkompromisowym wydaniu.
       </p>
       <div class="hero-actions">
-        <a href="#oferta" class="btn-primary">Odkryj 5 filarów</a>
+        <a href="#oferta" class="btn-primary">Odkryj 8 filarów</a>
         <a href="#kontakt" class="btn-secondary">Zarezerwuj datę</a>
       </div>
     </div>
@@ -78,23 +125,51 @@
     </div>
   </header>
 
+<!-- PASEK ATUTÓW MARKI -->
+  <section class="highlights-bar">
+    <div class="highlights-container">
+      <div class="highlight-item">
+        <span class="highlight-value">24h</span>
+        <span class="highlight-label">Ni huja patryk nic nie wyceni</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-value">100%</span>
+        <span class="highlight-label">AUTORSKIE RECEPTURY I SCENOGRAFIA</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-value">Cała PL</span>
+        <span class="highlight-label">MOBILNA REALIZACJA Z TORUNIA</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-value">0 zł</span>
+        <span class="highlight-label">KONSULTACJA I DOPASOWANIE OFERTY</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- SEKCJA 2: OFERTA (5 FILARÓW) -->
+  
   <!-- SEKCJA 2: OFERTA (5 FILARÓW) -->
   <section id="oferta" class="offer-section">
     <div class="offer-container">
-      <div class="section-header-split">
+     <div class="section-header-split">
         <div class="header-left">
           <p class="section-subtitle">ZAKRES USŁUG</p>
-          <h2 class="section-title">Pięć filarów doskonałego przyjęcia</h2>
+          <h2 class="section-title">Osiem filarów doskonałego przyjęcia</h2>
         </div>
       </div>
 
-      <!-- Zakładki (5 filarów) -->
+      <!-- Zakładki (8 filarów) -->
       <div class="offer-tabs">
         <button class="tab-btn active" onclick="switchOffer('bar', this)">01. MOBILNY BAR</button>
-        <button class="tab-btn" onclick="switchOffer('grill', this)">02. MOBILNY GRILL &amp; CATERING</button>
-        <button class="tab-btn" onclick="switchOffer('dekoracje', this)">03. DEKORACJE &amp; SCENOGRAFIA</button>
-        <button class="tab-btn" onclick="switchOffer('scianki', this)">04. ŚCIANKI ZDJĘCIOWE</button>
-        <button class="tab-btn" onclick="switchOffer('wypozyczalnia', this)">05. WYPOŻYCZALNIA SPRZĘTU</button>
+        <button class="tab-btn" onclick="switchOffer('grill', this)">02. CATERING GRILLOWY</button>
+        <button class="tab-btn" onclick="switchOffer('namioty', this)">03. WYNAJEM NAMIOTÓW</button>
+        <button class="tab-btn" onclick="switchOffer('fotobudka', this)">04. FOTOBUDKA 360°</button>
+        <button class="tab-btn" onclick="switchOffer('pirotechnika', this)">05. PIROTECHNIKA</button>
+        <button class="tab-btn" onclick="switchOffer('scianki', this)">06. ŚCIANKI ZDJĘCIOWE</button>
+        <button class="tab-btn" onclick="switchOffer('dekoracje', this)">07. DEKORACJE SAL I PLENERÓW</button>
+        <button class="tab-btn" onclick="switchOffer('oswietlenie', this)">08. OŚWIETLENIE</button>
       </div>
 
       <!-- Karta wybranej usługi -->
@@ -106,18 +181,481 @@
           <span id="offer-tag" class="offer-tag">Bestie • Sztuka Miksologii</span>
           <h3 id="offer-title" class="offer-title">Mobilny Bar Koktajlowy</h3>
           <p id="offer-desc" class="offer-desc">
-            Autorskie koktajle, dymiące infuzje i krystaliczny lód rzemieślniczy. Tworzymy mobilną strefę barową dopasowaną do estetyki Twojego wydarzenia.
+            Shaker w ruch, lód do szkła i zabawa nabiera smaku. Łączymy ponadczasową klasykę z nowoczesną sztuką barmańską, pracując na świeżych owocach i autorskich syropach.
           </p>
           <ul id="offer-list" class="offer-list">
-            <li>Karta koktajli komponowana indywidualnie pod charakter przyjęcia</li>
-            <li>Własne syropy, kordiały oraz ręcznie cięty lód</li>
-            <li>Kompleksowa obsługa od 20 do 300 gości</li>
+            <li>Autorskie koktajle, mocktaile 0% oraz rzemieślnicze lemoniady</li>
+            <li>Obsługa wesel, urodzin, eventów firmowych i imprez plenerowych</li>
+            <li>Indywidualnie komponowana karta i efektowne dekoracje kieliszków</li>
           </ul>
           <a href="#kontakt" class="btn-primary">Zapytaj o tę usługę</a>
         </div>
       </div>
+
+      <!-- DODATKOWA SEKCJA TYLKO DLA MOBILNEGO BARU (PAKIETY + ATRAKCJE) -->
+      <!-- 01. MOBILNY BAR -->
+  <div id="bar-extras" class="bar-extras-wrapper">
+    <!-- ZAAKCEPTOWANY ELEMENT 1: PASEK 4 ZDJĘĆ BAROWYCH -->
+    <div class="bar-gallery-strip">
+      <div class="bar-gallery-card">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=85" alt="Autorskie koktajle i szkło">
+        <span>Autorskie koktajle &amp; szkło</span>
+      </div>
+      <div class="bar-gallery-card">
+        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=85" alt="Mocktaile 0% i świeże cytrusy">
+        <span>Mocktaile 0% &amp; świeże cytrusy</span>
+      </div>
+      <div class="bar-gallery-card">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=800&q=85" alt="Barmański serwis na żywo">
+        <span>Barmański serwis na żywo</span>
+      </div>
+      <div class="bar-gallery-card">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=85" alt="Wieczorny klimat i oprawa koktajli">
+        <span>Wieczorny klimat &amp; oprawa</span>
+      </div>
     </div>
+
+    <div class="extras-header" style="margin-top: 2.75rem;">
+      <p class="section-subtitle">OFERTA BARMAŃSKA</p>
+      <h3 class="extras-title">Wybierz pakiet dopasowany do Twojego przyjęcia</h3>
+      <p class="extras-lead">Obsługujemy wesela, urodziny, eventy firmowe oraz przyjęcia plenerowe. Każdy pakiet możemy wzbogacić o autorskie mocktaile 0% oraz rzemieślnicze lemoniady.</p>
+    </div>
+
+    <!-- ZAAKCEPTOWANY ELEMENT 2: KARTY PAKIETÓW CLASSIC & PREMIUM -->
+    <div class="packages-grid">
+      <div class="package-card">
+        <div class="package-top-meta">
+          <span class="package-badge">PAKIET 01</span>
+          <span class="package-count">6 koktajli + 2 mocktaile</span>
+        </div>
+        <h4 class="package-name">Classic</h4>
+        <p class="package-tagline">Ponadczasowe smaki i profesjonalna obsługa w eleganckim wydaniu.</p>
+        <ul class="offer-list">
+          <li>6 propozycji koktajli alkoholowych</li>
+          <li>2 propozycje koktajli bezalkoholowych (mocktaile)</li>
+          <li>Własny, stylowy mobilny bar oraz sprzęt barmański</li>
+          <li>Autorskie syropy barmańskie i dekoracje koktajli</li>
+          <li>Profesjonalna obsługa barmańska</li>
+        </ul>
+        <p class="package-note">* Alkohol oraz lód zapewnia organizator wydarzenia.</p>
+        <button type="button" class="btn-secondary package-btn" onclick="selectPackage('Pakiet 01 – Classic (Mobilny Bar)')">Zapytaj o ten pakiet</button>
+      </div>
+
+      <div class="package-card package-featured">
+        <div class="package-top-meta">
+          <span class="package-badge">PAKIET 02 • NAJCZĘŚCIEJ WYBIERANY</span>
+          <span class="package-count">8 koktajli + 3 mocktaile + menu</span>
+        </div>
+        <h4 class="package-name">Premium</h4>
+        <p class="package-tagline">Rozbudowana karta, indywidualne menu i pełna oprawa wizualna.</p>
+        <ul class="offer-list">
+          <li>8 propozycji koktajli alkoholowych</li>
+          <li>3 propozycje koktajli bezalkoholowych (mocktaile)</li>
+          <li>Personalizowane menu dopasowane do motywu imprezy</li>
+          <li>Własny, stylowy mobilny bar oraz sprzęt barmański</li>
+          <li>Autorskie syropy i eleganckie dekoracje koktajli</li>
+          <li>Profesjonalna obsługa barmańska</li>
+        </ul>
+        <p class="package-note">* Alkohol oraz lód zapewnia organizator wydarzenia.</p>
+        <button type="button" class="btn-primary package-btn" onclick="selectPackage('Pakiet 02 – Premium (Mobilny Bar)')">Zapytaj o ten pakiet</button>
+      </div>
+    </div>
+
+        <!-- ATRAKCJE DODATKOWE -->
+        <div class="addons-section">
+          <div class="extras-header">
+            <p class="section-subtitle">SHOW &amp; EFEKTY SPECJALNE</p>
+            <h3 class="extras-title">Więcej niż koktajle</h3>
+          </div>
+          
+          <div class="addons-grid">
+            <div class="addon-item">
+              <h5>Aromatyczne bańki</h5>
+              <p>Efektowne kompozycje z wykorzystaniem pistoletu do aromatyzacji, angażujące zmysły gości.</p>
+            </div>
+            <div class="addon-item">
+              <h5>Mgła z suchego lodu</h5>
+              <p>Spektakularna mgła nadająca prezentacji koktajli tajemniczego, wieczorowego charakteru.</p>
+            </div>
+            <div class="addon-item">
+              <h5>Efekty świetlne i iskrowe</h5>
+              <p>Wyjątkowa oprawa wizualna serwisu z wykorzystaniem waty stalowej.</p>
+            </div>
+            <div class="addon-item">
+              <h5>Wędzenie koktajli</h5>
+              <p>Niepowtarzalne aromaty dymne i głębia smaku połączone z efektownym podaniem.</p>
+            </div>
+            <div class="addon-item">
+              <h5>Serwowanie w kokosie</h5>
+              <p>Egzotyczny akcent przenoszący gości w prawdziwie tropikalny klimat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<!-- DODATKOWA SEKCJA TYLKO DLA GRILLA & CATERINGU (POJEDYNCZY UKŁAD ZE ZDJĘCIAMI) -->
+      <div id="grill-extras" class="bar-extras-wrapper" style="display: none;">
+        
+        <div class="grill-unified-card">
+          <!-- LEWA STRONA: GŁÓWNE ZDJĘCIE GRILLA -->
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85" alt="Mobilny grill opalany drewnem">
+            <div class="grill-price-badge">
+              <span>CATERING GRILLOWY</span>
+              <strong>od 48 zł / os.</strong>
+            </div>
+          </div>
+
+          <!-- PRAWA STRONA: JEDNA SPÓJNA OFERTA -->
+          <div class="grill-unified-content">
+            <p class="section-subtitle">PRAWDZIWY OGIEŃ • SWOJSKIE WYROBY „U MACIEJA”</p>
+            <h3 class="extras-title">Od kameralnego grilla po wielodaniową uroczystość</h3>
+            <p class="extras-lead">
+              Nie korzystamy z mięs z supermarketu — stawiamy na rzemieślnicze wyroby przygotowywane na nasze zamówienie i żywy ogień z drewna. Zostań gościem na własnej imprezie, a my zajmiemy się resztą.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Mobilny grill opalany drewnem (350 g mięsa/os.):</strong> swojska kiełbasa, kaszanka, soczysta karkówka, tomahawk wieprzowy, szaszłyki oraz sery wędzone prosto z gór.</li>
+              <li><strong>Kompleksowe menu wielodaniowe:</strong> zimne przekąski i finger food na powitanie, rozgrzewające zupy w bufecie, dania z rusztu, sałatki oraz swojski stół.</li>
+              <li><strong>Pełne zaplecze i logistyka:</strong> transport chłodniczy do –20°C (dokumentacja Sanepid), namioty, stoły i krzesła z bezpłatnym montażem, Fotobudka 360° oraz teren plenerowy do 500 osób.</li>
+            </ul>
+
+            <p class="package-note">* Przejrzysta wycena brutto bez ukrytych kosztów. Możliwość połączenia z Mobilnym Barem.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Catering Grillowy / Wielodaniowy (od 48 zł/os.)')">Zapytaj o wycenę menu</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Rezerwacja terenu plenerowego (do 500 os.) + Catering')">Zapytaj o przestrzeń eventową</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERIA ZDJĘĆ KULINARNYCH POD KARTĄ -->
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=85" alt="Mięsa z grilla opalanego drewnem">
+            <span>Żywy ogień i rzemieślnicze mięsa</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=85" alt="Swojski stół, sery i zimne przekąski">
+            <span>Swojski stół, wędliny i sery górskie</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Przyjęcie plenerowe pod namiotem">
+            <span>Kompleksowa oprawa i teren do 500 os.</span>
+          </div>
+        </div>
+
+      </div>
+<!-- DODATKOWA SEKCJA TYLKO DLA NAMIOTÓW -->
+      <div id="namioty-extras" class="bar-extras-wrapper" style="display: none;">
+        <div class="grill-unified-card">
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85" alt="Namioty eventowe i ekspresowe">
+            <div class="grill-price-badge">
+              <span>NAMIOTY EKSPRESOWE</span>
+              <strong>od 15 zł / m²</strong>
+            </div>
+          </div>
+
+          <div class="grill-unified-content">
+            <p class="section-subtitle">TY WYBIERASZ MIEJSCE • MY TWORZYMY PRZESTRZEŃ</p>
+            <h3 class="extras-title">Namioty eventowe i ekspresowe z podłogą modułową</h3>
+            <p class="extras-lead">
+              Od pustego ogrodu do eleganckiej przestrzeni bankietowej. Nie musisz dysponować salą — stworzymy zadaszoną strefę dopasowaną do liczby gości, charakteru przyjęcia i warunków terenu.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Namioty ekspresowe (białe i czarne):</strong> 3×3 m (135 zł), 3×6 m (270 zł) lub dowolne konfiguracje łączone za pomocą pasów i rynien materiałowych w cenie 15 zł/m².</li>
+              <li><strong>Duże namioty eventowe 8×8×2,6 m (64 m²):</strong> przestronna konstrukcja na wesela plenerowe, bankiety i pikniki firmowe — idealna pod stoły, parkiet lub mobilny bar.</li>
+              <li><strong>Podłoga modułowa i oświetlenie:</strong> stabilne podłoże na trawę (pod stoły, parkiet i bar) oraz nastrojowe lub klubowe oświetlenie namiotu LED / DMX.</li>
+            </ul>
+
+            <p class="package-note">* Montaż i demontaż namiotów w cenie usługi. Nie masz działki? Oferujemy teren plenerowy do 500 osób.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Wynajem namiotów eventowych + podłoga modułowa')">Dobierz rozmiar namiotu</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Kompleksowa impreza w namiocie / teren do 500 os.')">Zapytaj o wycenę całości</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=85" alt="Białe namioty weselne i komunijne">
+            <span>Białe namioty na wesela, komunie i chrzciny</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85" alt="Czarne namioty na eventy firmowe i klubowe">
+            <span>Czarne namioty na eventy firmowe i koktajlowe</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=800&q=85" alt="Podłoga modułowa i aranżacja wnętrza namiotu">
+            <span>Podłoga modułowa i teren plenerowy do 500 os.</span>
+          </div>
+        </div>
+      </div>
+<!-- DODATKOWA SEKCJA TYLKO DLA PIROTECHNIKI I EFEKTÓW SPECJALNYCH -->
+      <div id="pirotechnika-extras" class="bar-extras-wrapper" style="display: none;">
+        
+        <div class="grill-unified-card">
+          <!-- LEWA STRONA: GŁÓWNE ZDJĘCIE PIROTECHNIKI -->
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85" alt="Pirotechnika sceniczna i zimne iskry">
+            <div class="grill-price-badge">
+              <span>PIROTECHNIKA &amp; EFEKTY</span>
+              <strong>Efekt WOW</strong>
+            </div>
+          </div>
+
+          <!-- PRAWA STRONA: JEDNA SPÓJNA OFERTA PIROTECHNICZNA -->
+          <div class="grill-unified-content">
+            <p class="section-subtitle">ROZPALAMY EMOCJE • TWORZYMY WIDOWISKA</p>
+            <h3 class="extras-title">Zimne iskry, miny dymne i eksplodujące balony giganty</h3>
+            <p class="extras-lead">
+              Pierwszy taniec jak z filmu, spektakularny wjazd tortu, powitanie Pary Młodej czy ogłoszenie płci dziecka (Gender Reveal) — dobieramy efekty specjalne dopasowane do miejsca, emocji i rygorystycznych zasad bezpieczeństwa.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Zimne iskry i klasyczne fontanny iskier:</strong> inteligentne urządzenia ze zdalnym sterowaniem wysokością oraz czasem trwania efektu — idealne na pierwszy taniec, tort, wręczanie nagród i finał imprezy.</li>
+              <li><strong>Miny dymne (efekt prosty oraz wachlarza):</strong> spektakularne kolumny i rozchodzące się wachlarzowo chmury kolorowego dymu na plenery, wejścia Pary Młodej, sesje foto/wideo oraz Gender Reveal.</li>
+              <li><strong>Eksplodujące balony giganty (Balloon Explosion):</strong> wielki balon wypełniony kolorowym konfetti lub mniejszymi balonami — efektowna niespodzianka na wesela, osiemnastki, sylwestra i jubileusze.</li>
+            </ul>
+
+            <p class="package-note">* Możliwość połączenia z inteligentnym oświetleniem DMX oraz ścianką zdjęciową. Realizacja z zachowaniem pełnych wymogów bezpieczeństwa obiektu.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Pirotechnika i efekty specjalne (Zimne iskry / Miny dymne / Balon gigant)')">Zapytaj o wycenę efektów</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Oprawa pierwszego tańca i prezentacji tortu (Iskry + Światło DMX)')">Oprawa pierwszego tańca</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERIA ZASTOSOWAŃ POD KARTĄ -->
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Pierwszy taniec w otoczeniu zimnych iskier">
+            <span>Pierwszy taniec i prezentacja tortu w iskier blasku</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=85" alt="Kolorowe miny dymne efekt prosty i wachlarz">
+            <span>Miny dymne (efekt prosty i wachlarza) na plenery</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85" alt="Eksplodujące balony giganty i Gender Reveal">
+            <span>Balloon Explosion &amp; oprawa Gender Reveal Party</span>
+          </div>
+        </div>
+
+      </div>
+
+<!-- DODATKOWA SEKCJA TYLKO DLA FOTOBUDKI 360° -->
+      <div id="fotobudka-extras" class="bar-extras-wrapper" style="display: none;">
+        
+        <div class="grill-unified-card">
+          <!-- LEWA STRONA: GŁÓWNE ZDJĘCIE FOTOBUDKI 360° -->
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85" alt="Fotobudka 360° – dynamiczne nagrania wideo">
+            <div class="grill-price-badge">
+              <span>ZAKRĘĆ WSPOMNIENIAMI</span>
+              <strong>Fotobudka 360°</strong>
+            </div>
+          </div>
+
+          <!-- PRAWA STRONA: JEDNA SPÓJNA OFERTA FOTOBUDKI -->
+          <div class="grill-unified-content">
+            <p class="section-subtitle">TY W ROLI GŁÓWNEJ • KAMERA W RUCHU • WSPOMNIENIA NA LATA</p>
+            <h3 class="extras-title">Nie zatrzymuj chwili. Rozkręć ją na 360°!</h3>
+            <p class="extras-lead">
+              Nowoczesna platforma oraz obrotowe ramię z kamerą tworzą dynamiczne klipy slow-motion i boomerang, w których Twoi goście stają się gwiazdami wieczoru. Idealna na wesela, urodziny, osiemnastki, gale oraz eventy firmowe.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Efekty filmowe i personalizacja nagrań:</strong> spowolnienia, dynamiczne przejścia, indywidualna oprawa z imionami Pary Młodej, datą uroczystości lub logo firmy.</li>
+              <li><strong>Profesjonalna obsługa i oświetlenie stanowiska:</strong> pełna opieka animatora, dobór oświetlenia studyjnego oraz przygotowanie strefy (w stylu Hollywood, weselnym lub klubowym).</li>
+              <li><strong>Również w plenerze i w pakiecie:</strong> możliwość ustawienia pod dedykowanym namiotem na podłodze modułowej oraz połączenia ze ścianką zdjęciową i dekoracją światłem.</li>
+            </ul>
+
+            <p class="package-note">* Impreza się kończy, film zostaje. Wycena indywidualna w zależności od czasu pracy i aranżacji strefy.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Wynajem Fotobudki 360° z obsługą i personalizacją')">Zarezerwuj Fotobudkę 360°</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERIA ZASTOSOWAŃ POD KARTĄ -->
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Fotobudka 360° na wesela i urodziny">
+            <span>Wesela, osiemnastki, studniówki i wieczory panieńskie</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=85" alt="Fotobudka 360° dla firm z brandingiem">
+            <span>Eventy firmowe i gale – klipy z logo Twojej marki</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Fotobudka 360° w plenerze pod namiotem">
+            <span>Strefa 360° również w plenerze pod namiotem</span>
+          </div>
+        </div>
+      </div>
+
+<!-- DODATKOWA SEKCJA TYLKO DLA ŚCIANEK ZDJĘCIOWYCH -->
+      <div id="scianki-extras" class="bar-extras-wrapper" style="display: none;">
+        
+        <div class="grill-unified-card">
+          <!-- LEWA STRONA: GŁÓWNE ZDJĘCIE ŚCIANKI -->
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85" alt="Ścianki zdjęciowe i dekoracyjne">
+            <div class="grill-price-badge">
+              <span>WYJĄTKOWE TŁO WSPOMNIEŃ</span>
+              <strong>Ścianki Zdjęciowe</strong>
+            </div>
+          </div>
+
+          <!-- PRAWA STRONA: JEDNA SPÓJNA OFERTA ŚCIANEK -->
+          <div class="grill-unified-content">
+            <p class="section-subtitle">TY TWORZYSZ WSPOMNIENIA • MY DBAMY O ICH OPRAWĘ</p>
+            <h3 class="extras-title">Ścianki glamour, kwiatowe, balonowe, boho i neonowe</h3>
+            <p class="extras-lead">
+              Tworzymy przestrzeń, przed którą chce się pozować, robić zdjęcia i nagrywać rolki. Idealna jako tło za stołem Pary Młodej, dekoracja strefy tortu, powitanie gości lub strefa wizerunkowa na gali i evencie firmowym.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Bogaty wybór stylów i motywów:</strong> ścianki glamour (złoto, srebro, blask), romantyczne kwiatowe, kreatywne balonowe, naturalne boho i rustykalne, nowoczesne neonowe/LED oraz tematyczne (Hollywood, Las Vegas, Hawaje, lata 80.).</li>
+              <li><strong>Pełna personalizacja na Twoje wydarzenie:</strong> imiona Pary Młodej, data uroczystości, inicjały, wiek jubilata, dedykowane napisy lub logo i kolorystyka firmy.</li>
+              <li><strong>Duet idealny z Fotobudką 360° i światłem DMX:</strong> wydobywamy głębię aranżacji oświetleniem LED, zapewniając kompleksowy projekt, montaż oraz demontaż po uroczystości.</li>
+            </ul>
+
+            <p class="package-note">* Wycena indywidualna w zależności od wielkości ścianki, stylu dekoracji oraz zakresu personalizacji.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Ścianka zdjęciowa / dekoracyjna z personalizacją')">Zapytaj o wycenę ścianki</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Zestaw: Ścianka zdjęciowa + Fotobudka 360° + Światło LED')">Zestaw z Fotobudką 360°</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERIA ARANŻACJI POD KARTĄ -->
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85" alt="Ścianki weselne glamour, kwiatowe i boho">
+            <span>Ścianki glamour, kwiatowe i boho na wesela oraz chrzciny</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85" alt="Ścianki balonowe, neonowe i tematyczne">
+            <span>Kompozycje balonowe, neony LED i imprezy tematyczne</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=85" alt="Ścianki firmowe, reklamowe i konferencyjne">
+            <span>Ścianki firmowe i reklamowe z logo na gale i konferencje</span>
+          </div>
+        </div>
+
+      </div>
+<!-- 07. DEKORACJE SAL I PLENERÓW (WYPOŻYCZALNIA WYPOSAŻENIA & DEKORACJI) -->
+      <div id="dekoracje-extras" class="bar-extras-wrapper" style="display: none;">
+        <div class="grill-unified-card">
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85" alt="Dekoracje sal, zastawa stołowa i wyposażenie bankietowe">
+            <div class="grill-price-badge">
+              <span>DETALE TWORZĄ KLIMAT</span>
+              <strong>Wypożyczalnia &amp; Dekoracje</strong>
+            </div>
+          </div>
+
+          <div class="grill-unified-content">
+            <p class="section-subtitle">TY MASZ WIZJĘ • MY MAMY WYPOSAŻENIE I DETALE</p>
+            <h3 class="extras-title">Dekoracje stołów, zastawa bankietowa i wypożyczalnia sprzętu</h3>
+            <p class="extras-lead">
+              Od eleganckiej filiżanki do kawy i kryształowego szkła, przez profesjonalne bemary i meble eventowe, aż po efektowne dekoracje z piór strusich — skompletuj pojedyncze elementy lub pełną oprawę sali i pleneru bez konieczności zakupu.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Zastawa stołowa, szkło i sprzęt gastronomiczny:</strong> talerze obiadowe i deserowe, podtalerze dekoracyjne, sztućce, kieliszki, karafki, bemary, podgrzewacze oraz warniki bufetowe.</li>
+              <li><strong>Meble, tekstylia i pokrowce:</strong> stoły prostokątne, okrągłe i koktajlowe, krzesła, ławki cateringowe, obrusy oraz pokrowce na krzesła i stoliki.</li>
+              <li><strong>Dekoracje glamour i aranżacje stołów:</strong> dekoracje z piór strusich, szklane cylindry, świeczniki oraz sztuczne kompozycje kwiatowe na wesela, bankiety i przyjęcia ogrodowe.</li>
+            </ul>
+
+            <p class="package-note">* Oferta dla klientów indywidualnych, firm cateringowych, hoteli i wedding plannerów — wypożyczasz dokładnie tyle, ile potrzebujesz.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Wypożyczalnia dekoracji, zastawy i sprzętu eventowego')">Zapytaj o asortyment i wycenę</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Kompleksowa dekoracja sali / przyjęcia plenerowego')">Kompleksowa aranżacja sali</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=85" alt="Zastawa stołowa, porcelana i szkło bankietowe">
+            <span>Zastawa stołowa, podtalerze i szkło bankietowe</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Dekoracje stołów, świeczniki, cylindry i pióra strusie">
+            <span>Świeczniki, cylindry, kwiaty i dekoracje z piór strusich</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=85" alt="Meble bankietowe, tekstylia oraz bemary cateringowe">
+            <span>Meble eventowe, obrusy, pokrowce i sprzęt bufetowy</span>
+          </div>
+        </div>
+      </div>
+
+      
+<!-- 08. OŚWIETLENIE (DEKORACJA ŚWIATŁEM LED & DMX) -->
+      <div id="oswietlenie-extras" class="bar-extras-wrapper" style="display: none;">
+        <div class="grill-unified-card">
+          <div class="grill-unified-media">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85" alt="Dekoracja światłem LED i inteligentne sterowanie DMX">
+            <div class="grill-price-badge">
+              <span>ARCHITEKTURA ŚWIATŁA LED &amp; DMX</span>
+              <strong>Dekoracja Światłem</strong>
+            </div>
+          </div>
+
+          <div class="grill-unified-content">
+            <p class="section-subtitle">KIEDY GAŚNIE CODZIENNOŚĆ • ZACZYNA SIĘ PRAWDZIWA ZABAWA</p>
+            <h3 class="extras-title">Oświetlenie architektoniczne LED, inteligentny DMX i dwie odsłony</h3>
+            <p class="extras-lead">
+              Ta sama przestrzeń, zupełnie nowe oblicze. Podświetlamy ściany, filary, drewniane belki, namioty oraz elewacje, dopasowując barwę i dynamikę światła do każdego etapu uroczystości — od powitania gości i kolacji po pierwszy taniec i zabawę taneczną.
+            </p>
+
+            <ul class="offer-list grill-unified-list">
+              <li><strong>Pakiet 01 – Classic Light:</strong> dekoracyjne podświetlenie ścian, filarów i wybranych elementów sali w wybranej kolorystyce (ciepła biel, złoto, róż, granat, fiolet) wraz z projektem rozmieszczenia, montażem i konfiguracją.</li>
+              <li><strong>Pakiet 02 – Dynamic Light (sterowanie DMX):</strong> inteligentny system DMX zmieniający atmosferę na żywo — subtelne światło na kolację, romantyczna scena pierwszego tańca i energetyczne kolory podczas zabawy.</li>
+              <li><strong>Iluminacja elewacji, namiotów i połączenie z pirotechniką:</strong> podświetlenie przestrzeni zewnętrznych, namiotów eventowych, ścianek zdjęciowych oraz synchronizacja z zimnymi iskrami i ciężkim dymem.</li>
+            </ul>
+
+            <p class="package-note">* Kompleksowa realizacja obejmująca dobór urządzeń, montaż, konfigurację scen świetlnych oraz demontaż po wydarzeniu.</p>
+
+            <div class="grill-unified-actions">
+              <button type="button" class="btn-primary" onclick="selectPackage('Dekoracja światłem – Pakiet 01 Classic Light (LED)')">Pakiet 01 – Classic Light</button>
+              <button type="button" class="btn-secondary" onclick="selectPackage('Dekoracja światłem – Pakiet 02 Dynamic Light (Sterowanie DMX)')">Pakiet 02 – Dynamic Light DMX</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grill-photo-strip">
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=85" alt="Podświetlenie architektoniczne sali weselnej">
+            <span>Classic Light – podświetlenie ścian, filarów i sufitów</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=85" alt="Dynamiczne sceny świetlne DMX podczas zabawy">
+            <span>Dynamic Light DMX – zmienne sceny i oprawa pierwszego tańca</span>
+          </div>
+          <div class="grill-photo-item">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Iluminacja namiotów eventowych i elewacji zewnętrznych">
+            <span>Oświetlenie namiotów eventowych i elewacji zewnętrznych</span>
+          </div>
+        </div>
+      </div>
+
+      </div>
   </section>
+
+     
 
   <!-- SEKCJA 3: KONTAKT & REZERWACJE -->
   <section id="kontakt" class="contact-section">
@@ -300,38 +838,61 @@
   </div>
 
   <script>
+  
     const offerData = {
       bar: {
         tag: "Bestie • Sztuka Miksologii",
         title: "Mobilny Bar Koktajlowy",
-        desc: "Autorskie koktajle, dymiące infuzje i krystaliczny lód rzemieślniczy. Tworzymy mobilną strefę barową dopasowaną do estetyki Twojego wydarzenia.",
+        desc: "Shaker w ruch, lód do szkła i zabawa nabiera smaku. Łączymy ponadczasową klasykę z nowoczesną sztuką barmańską, pracując na świeżych owocach i autorskich syropach.",
         img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85",
         features: [
-          "Karta koktajli komponowana indywidualnie pod charakter przyjęcia",
-          "Własne syropy, kordiały oraz ręcznie cięty lód",
-          "Kompleksowa obsługa od 20 do 300 gości"
+          "Autorskie koktajle, mocktaile 0% oraz rzemieślnicze lemoniady",
+          "Obsługa wesel, urodzin, eventów firmowych i imprez plenerowych",
+          "Indywidualnie komponowana karta i efektowne dekoracje kieliszków"
         ]
       },
       grill: {
-        tag: "Bestie • Żywy Ogień & Catering",
-        title: "Mobilny Grill & Live Cooking",
-        desc: "Sezonowana wołowina, owoce morza i aromatyczne dania serwowane prosto z rusztu na oczach gości. Spektakl ognia, dymu i wyselekcjonowanych składników.",
+        tag: "Bestie • Żywy Ogień & Catering (od 48 zł/os.)",
+        title: "Mobilny Grill & Catering Okolicznościowy",
+        desc: "Prawdziwy ogień z drewna, swojskie wyroby mięsne z rzemieślniczej masarni „U Macieja” oraz kompleksowe bufety. Zostań gościem na własnej imprezie – resztą zajmiemy się my.",
         img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=85",
         features: [
-          "Live cooking prowadzony przez doświadczonych szefów kuchni",
-          "Autorskie menu mięsne, rybne oraz w pełni roślinne",
-          "Elegancka zastawa i pełna obsługa kelnerska"
+          "Mobilny grill opalany drewnem (350 g mięsa/os., tomahawk, karkówka, sery górskie)",
+          "Kompleksowe menu: zupy, zimne przekąski, finger food i swojski stół",
+          "Pełne zaplecze: namioty, meble, Fotobudka 360° i teren plenerowy do 500 osób"
         ]
       },
-      dekoracje: {
-        tag: "Piękne • Scenografia & Detal",
-        title: "Dekoracje & Florystyka",
-        desc: "Spójna oprawa wizualna przestrzeni. Od nastrojowego oświetlenia świecami, przez szlachetne tkaniny, po kompozycje kwiatowe budujące klimat wieczoru.",
-        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85",
+      namioty: {
+        tag: "Przestrzeń • Namioty & Podłogi (od 15 zł/m²)",
+        title: "Namioty Eventowe i Ekspresowe",
+        desc: "Ty wybierasz miejsce — my tworzymy przestrzeń. Białe i czarne namioty ekspresowe 3×3 oraz 3×6 m, hale namiotowe 8×8 m oraz podłoga modułowa z montażem w cenie.",
+        img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85",
         features: [
-          "Indywidualny projekt aranżacji sali lub strefy plenerowej",
-          "Kompozycje florystyczne, świece, złote podtalerze i tekstylia",
-          "Pełny montaż oraz demontaż po zakończeniu wydarzenia"
+          "Namioty ekspresowe białe i czarne 3×3 m (135 zł) i 3×6 m (270 zł)",
+          "Przestronne namioty eventowe 8×8×2,6 m (64 m²) z możliwością łączenia",
+          "Podłoga modułowa, oświetlenie LED/DMX oraz teren plenerowy do 500 osób"
+        ]
+      },
+      fotobudka: {
+        tag: "Atrakcje • Wspomnienia w Ruchu",
+        title: "Fotobudka 360°",
+        desc: "Dynamiczne nagrania slow-motion i boomerang z udziałem Twoich gości. Nowoczesna platforma, profesjonalne oświetlenie studyjne oraz natychmiastowe udostępnianie filmów.",
+        img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85",
+        features: [
+          "Efektowne ujęcia w zwolnionym tempie z personalizowaną nakładką wydarzenia",
+          "Możliwość ustawienia pod dedykowanym namiotem lub w sali bankietowej",
+          "Opieka animatora, rekwizyty oraz natychmiastowy dostęp do nagrań dla gości"
+        ]
+      },
+      pirotechnika: {
+        tag: "Bestie • Spektakl Iskier & Dymu",
+        title: "Pirotechnika Sceniczna & Ciężki Dym",
+        desc: "Bezpieczne fontanny iskier, taniec w chmurach z ciężkiego dymu oraz oprawa pirotechniczna kluczowych momentów wesela, pierwszego tańca, tortu czy finału gali.",
+        img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85",
+        features: [
+          "Fontanny zimnych iskier do użytku wewnętrznego oraz plenerowego",
+          "Ciężki dym na pierwszy taniec i efektowne wejścia",
+          "Pełna obsługa techniczna i zachowanie rygorystycznych norm bezpieczeństwa"
         ]
       },
       scianki: {
@@ -345,15 +906,26 @@
           "Stabilne, estetyczne wykończenie z każdej perspektywy"
         ]
       },
-      wypozyczalnia: {
-        tag: "Zaplecze • Logistyka & Sprzęt",
-        title: "Wypożyczalnia Sprzętu Eventowego",
-        desc: "Kompleksowe wyposażenie dla organizatorów i klientów indywidualnych. Meble koktajlowe, zastawa, szkło, oświetlenie oraz infrastruktura plenerowa.",
-        img: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85",
+      dekoracje: {
+        tag: "Piękne • Scenografia & Detal",
+        title: "Dekoracje Sal i Imprez Plenerowych",
+        desc: "Spójna oprawa wizualna przestrzeni. Od stołów bankietowych i pokrowców, przez nastrojowe świece i szlachetne tkaniny, po kompozycje kwiatowe budujące klimat wieczoru.",
+        img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85",
         features: [
-          "Stoły koktajlowe, hokery, bary mobilne oraz strefy chillout",
-          "Szkło koktajlowe, porcelana i akcesoria gastronomiczne",
-          "Transport, wniesienie i odbiór na terenie Torunia i całej Polski"
+          "Indywidualny projekt aranżacji sali bankietowej lub strefy plenerowej",
+          "Stoły okrągłe, prostokątne, koktajlowe, pokrowce, świece i florystyka",
+          "Pełny montaż, ustawienie oraz demontaż po zakończeniu wydarzenia"
+        ]
+      },
+      oswietlenie: {
+        tag: "Klimat • Architektura Światła LED & DMX",
+        title: "Oświetlenie Eventowe i Dekoracja Światłem",
+        desc: "Po zachodzie słońca zaczyna się magia. Tworzymy zarówno romantyczne, ciepłe iluminacje namiotów i sal, jak i dynamiczne sceny świetlne sterowane systemem DMX.",
+        img: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85",
+        features: [
+          "Dekoracja światłem LED z pełną personalizacją kolorystyki pod motyw imprezy",
+          "Inteligentne sterowanie DMX oraz oświetlenie strefy tanecznej i mobilnego baru",
+          "Oświetlenie użytkowe i architektoniczne namiotów eventowych oraz plenerów"
         ]
       }
     };
@@ -361,6 +933,31 @@
     function switchOffer(key, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+
+      const offerCard = document.querySelector('.offer-card');
+      const barExtras = document.getElementById('bar-extras');
+      const grillExtras = document.getElementById('grill-extras');
+      const namiotyExtras = document.getElementById('namioty-extras');
+      const fotobudkaExtras = document.getElementById('fotobudka-extras');
+      const pirotechnikaExtras = document.getElementById('pirotechnika-extras');
+      const sciankiExtras = document.getElementById('scianki-extras');
+      const dekoracjeExtras = document.getElementById('dekoracje-extras');
+      const oswietlenieExtras = document.getElementById('oswietlenie-extras');
+
+      const unifiedKeys = ['grill', 'namioty', 'fotobudka', 'pirotechnika', 'scianki', 'dekoracje', 'oswietlenie'];
+
+      if (offerCard) {
+        offerCard.style.display = unifiedKeys.includes(key) ? 'none' : 'grid';
+      }
+
+      if (oswietlenieExtras) oswietlenieExtras.style.display = (key === 'oswietlenie') ? 'block' : 'none';
+      if (barExtras) barExtras.style.display = (key === 'bar') ? 'block' : 'none';
+      if (grillExtras) grillExtras.style.display = (key === 'grill') ? 'block' : 'none';
+      if (namiotyExtras) namiotyExtras.style.display = (key === 'namioty') ? 'block' : 'none';
+      if (fotobudkaExtras) fotobudkaExtras.style.display = (key === 'fotobudka') ? 'block' : 'none';
+      if (pirotechnikaExtras) pirotechnikaExtras.style.display = (key === 'pirotechnika') ? 'block' : 'none';
+      if (sciankiExtras) sciankiExtras.style.display = (key === 'scianki') ? 'block' : 'none';
+      if (dekoracjeExtras) dekoracjeExtras.style.display = (key === 'dekoracje') ? 'block' : 'none';
 
       const data = offerData[key];
       document.getElementById('offer-tag').innerText = data.tag;
@@ -371,6 +968,13 @@
 
       const listEl = document.getElementById('offer-list');
       listEl.innerHTML = data.features.map(item => `<li>${item}</li>`).join('');
+    }
+
+    function selectPackage(packageName) {
+      const detailsField = document.getElementById('details');
+      detailsField.value = `Dzień dobry, interesuje mnie oferta: ${packageName}.\nLiczba gości: \nDodatkowe atrakcje: `;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => detailsField.focus(), 600);
     }
 
     function handleFormSubmit(e) {
@@ -394,6 +998,26 @@
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('open');
       document.querySelector('.menu-toggle').classList.toggle('active');
+    }
+
+    function toggleMobileSubmenu() {
+      document.getElementById('mobile-submenu').classList.toggle('open');
+      const arrow = document.getElementById('mobile-offer-arrow');
+      arrow.style.transform = document.getElementById('mobile-submenu').classList.contains('open')
+        ? 'rotate(180deg)'
+        : 'rotate(0deg)';
+    }
+
+    function selectOfferFromMenu(e, offerKey, closeMobile = false) {
+      e.preventDefault();
+      const targetBtn = document.querySelector(`.tab-btn[onclick*="'${offerKey}'"]`);
+      if (targetBtn) {
+        switchOffer(offerKey, targetBtn);
+      }
+      if (closeMobile) {
+        toggleMobileMenu();
+      }
+      document.getElementById('oferta').scrollIntoView({ behavior: 'smooth' });
     }
 
   </script>
