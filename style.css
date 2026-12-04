@@ -1865,11 +1865,22 @@ body {
     font-size: 0.68rem !important;
   }
 }
-#oferta .grill-price-badge,
-#oferta .grill-photo-item span,
-#oferta .bar-gallery-card span,
-#oferta [class*="badge"],
-#oferta [class*="caption"],
-#oferta [class*="overlay"] span {
+#bar-extras .grill-price-badge,
+#bar-extras .grill-photo-item span,
+#bar-extras .bar-gallery-card span,
+#grill-extras .grill-price-badge,
+#grill-extras .grill-photo-item span,
+#namioty-extras .grill-price-badge,
+#namioty-extras .grill-photo-item span,
+#fotobudka-extras .grill-price-badge,
+#fotobudka-extras .grill-photo-item span,
+#pirotechnika-extras .grill-price-badge,
+#pirotechnika-extras .grill-photo-item span,
+#scianki-extras .grill-price-badge,
+#scianki-extras .grill-photo-item span,
+#dekoracje-extras .grill-price-badge,
+#dekoracje-extras .grill-photo-item span,
+#oswietlenie-extras .grill-price-badge,
+#oswietlenie-extras .grill-photo-item span {
   display: none !important;
 }
